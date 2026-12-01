@@ -884,8 +884,8 @@ Error generating stack: `+l.message+`
     z-index: 9999;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 20px 10px 10px;
+    gap: 6px;
+    padding: 8px 20px 8px 6px;
     background: rgba(255,255,255,.82);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -900,23 +900,12 @@ Error generating stack: `+l.message+`
     overflow: hidden;
     animation: bguard-in .9s cubic-bezier(.22,1,.36,1) .8s both;
   }
-  .bguard-logo-wrap{
-    position: relative;
-    width: 60px;
-    height: 60px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef6ff 55%, #dbeeff 100%);
-    box-shadow: 0 0 0 1px rgba(0,140,255,.14), 0 0 18px rgba(0,140,255,.22);
-    overflow: visible;
-  }
-  .bguard-logo-wrap img{
-    width: 54px;
-    height: 54px;
+  .bguard-badge img{
+    width: 72px;
+    height: 72px;
     object-fit: contain;
-    transform: scale(1.25);
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px rgba(0,140,255,.35));
     animation: bguard-float 3.2s ease-in-out infinite;
   }
   .bguard-badge b{
@@ -948,8 +937,8 @@ Error generating stack: `+l.message+`
     to{ opacity: 1; transform: translateY(0) scale(1); }
   }
   @keyframes bguard-float{
-    0%,100%{ transform: scale(1.25) translateY(0); }
-    50%{ transform: scale(1.28) translateY(-2px); }
+    0%,100%{ transform: translateY(0) scale(1); }
+    50%{ transform: translateY(-2px) scale(1.05); }
   }
   @keyframes bguard-dot{
     0%{ box-shadow: 0 0 0 0 rgba(34,197,94,.5); }
@@ -962,16 +951,13 @@ Error generating stack: `+l.message+`
     100%{ left: 130%; opacity: 0; }
   }
   @media (max-width: 480px){
-    .bguard-badge{ left: 14px; bottom: 14px; font-size: 13px; padding: 8px 15px 8px 8px; gap: 10px; }
-    .bguard-logo-wrap{ width: 52px; height: 52px; }
-    .bguard-logo-wrap img{ width: 46px; height: 46px; }
+    .bguard-badge{ left: 14px; bottom: 14px; font-size: 13px; padding: 6px 14px 6px 4px; gap: 4px; }
+    .bguard-badge img{ width: 60px; height: 60px; }
   }
 </style>
 
 <div class="bguard-badge">
-  <span class="bguard-logo-wrap">
-    <img src="bGuard.png" alt="bGuard">
-  </span>
+  <img src="bGuard.png" alt="bGuard">
   <span class="bguard-dot"></span>
   <span><b>bGuard</b> ile korunmaktadır.</span>
 </div>
